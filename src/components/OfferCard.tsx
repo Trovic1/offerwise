@@ -4,6 +4,7 @@ import { coa, type Offer, type OfferMath } from "@/lib/finance";
 import { usd } from "@/lib/format";
 import { CollegePicker } from "./CollegePicker";
 import { CountUp, useTilt } from "./fx/effects";
+import { LetterPaste } from "./LetterPaste";
 import { PriceTag } from "./fx/PriceTag";
 import { Check, MoneyField } from "./fields";
 import { PlanPanel, type PlanState } from "./PlanPanel";
@@ -72,6 +73,8 @@ export function OfferCard({
         />
         {missingCollege && <p className="rise mt-1 text-xs text-debt">Pick the school from the list to get a loan plan.</p>}
       </div>
+
+      <LetterPaste school={offer.school} onFill={onChange} />
 
       {total > 0 && (
         <div className="mt-4">

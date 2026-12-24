@@ -19,6 +19,7 @@ Aid letters are hard to compare. One school lists a $99,000 sticker price and a 
 ## What it does
 
 - **Enter each offer**: cost of attendance (tuition, housing, books), grants and scholarships, and loans. Up to four schools.
+- **Or paste the letter**: copy the text of an aid letter or award page into a card and OfferWise finds the grants, loans and costs in it. It handles Fall/Spring/Total tables and PDF copies, leaves out totals, work-study, Parent PLUS and suggested private loans (each with the reason), and shows every line it found so you can turn any off before filling in. The letter is read in your browser and never sent anywhere.
 - **See the real numbers**: net price, money out of pocket, debt at graduation (with interest built up in school), the monthly payment and the true total cost of the degree.
 - **Get a clear verdict**: which offer is better, by how much, and why. Close calls are called close.
 - **Play what-if**: sliders for the interest rate, repayment years, years to graduate and yearly cost increases. Everything updates instantly.
@@ -44,6 +45,7 @@ what-if sliders                   /api/majors        ──(cached 1d)─▶ GET
 ```
 
 - The comparison math runs in the browser (`src/lib/finance.ts`), so sliders feel instant.
+- The offer-letter reader (`src/lib/letter.ts`) is plain rules, not AI: it finds each dollar amount, skips years, zip codes and ID numbers, and sorts the line by its words.
 - GradBuddy is only called from the server (`src/lib/gradbuddy.ts`), with a named `partner`, its own `User-Agent`, timeouts, and friendly messages for every error the spec lists (400 with `field`/`closest`, 429, 503 `solver_timeout`/`overloaded`, 500).
 - The plan request sends the offer's real costs and aid: `tuition`, `room_and_board`, `other_expenses`, and the grants as one `scholarships` row (which replaces GradBuddy's own grant estimate), plus `graduation_time`, `tuition_increase_rate`, `parent_contribution` and `student_employment_contribution`. GradBuddy estimates the rest, like starting salary and loan options.
 - The college list (about 4,000 schools) is fetched once a day on the server and searched there, so the browser never downloads 1.4 MB.
@@ -101,6 +103,7 @@ OfferWise was built with help from Claude (Anthropic), used through Claude Code 
 - **Code:** Claude scaffolded the Next.js app and wrote most of the first version of the code: the comparison math, the API routes, the GradBuddy client and the React components.
 - **API integration:** Claude read GradBuddy's OpenAPI spec and probed the live API to get the real field names, defaults and error shapes before writing the client.
 - **Design:** Claude built the look and effects from my design plan and my own website rules, then checked them with a design-review tool that screenshots the app at desktop, tablet and phone widths and measures it, and fixed what it found.
+- **Offer-letter reader:** Claude wrote the rules that sort letter lines into grants, loans and costs, and tested them on several letter layouts. No AI runs in the app.
 - **Testing:** Claude ran the app in a browser, clicked through the example, checked the phone layout and the API error paths, and fixed the bugs it found.
 - **Writing:** Claude drafted this README and the build plan.
 
