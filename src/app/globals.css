@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f5f1e8;
+  --color-card: #fffdf8;
+  --color-ink: #1c1b18;
+  --color-muted: #6b665c;
+  --color-line: #ddd6c7;
+  --color-win: #1f6b47;
+  --color-win-soft: #e3efe6;
+  --color-debt: #a8372b;
+  --color-debt-soft: #f6e3df;
+  --color-gold: #b7862c;
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-fraunces);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  overflow-x: clip;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+input[type="range"] {
+  accent-color: var(--color-ink);
+}
+
+/* ---- motion (only when the user hasn't asked for less) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .press {
+    transition: transform 150ms ease-out, background-color 150ms ease-out, opacity 150ms ease-out;
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+  .rise {
+    animation: rise 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .shake {
+    animation: shake 350ms ease-out;
+  }
+  .skeleton {
+    
+    background: linear-gradient(90deg, #ebe5d8 0%, #f6f1e6 40%, #ebe5d8 80%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+  .shimmer-text {
+    
+    background: linear-gradient(90deg, var(--color-muted) 0%, var(--color-ink) 50%, var(--color-muted) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 2s linear infinite;
+  }
+  .menu-in {
+    transform-origin: top left;
+    animation: menu 180ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    background: #ebe5d8;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  17% { transform: translateX(-6px); }
+  33% { transform: translateX(6px); }
+  50% { transform: translateX(-6px); }
+  67% { transform: translateX(6px); }
+  83% { transform: translateX(-3px); }
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@keyframes menu {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ================= Design pass ================= */
+
+/* Paper price tag hanging over the real price */
+.price-tag {
+  background: #f1e3c4;
+  border: 1px solid #dcc79c;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 6px 14px -8px rgba(90, 64, 20, 0.45);
+  color: var(--color-ink);
+}
+.tag-hole {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--color-card);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  border: 1px solid #c9b07c;
+}
+
+/* Liquid glass */
+.glass {
+  background: rgba(255, 253, 248, 0.58);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(28, 27, 24, 0.05),
+    0 10px 30px -14px rgba(28, 27, 24, 0.3);
+}
+@media (hover: hover) and (pointer: fine) {
+  .glass-bend {
+    backdrop-filter: url(#lg-bend) blur(8px) saturate(1.6);
+  }
+}
+.gradient-text {
+  
+  background: linear-gradient(90deg, var(--color-win), var(--color-ink) 50%, var(--color-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+/* Tilt glare layer */
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms ease-out;
+  mix-blend-mode: soft-light;
+}
+
+/* Header light + slow organic blobs */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -40px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  
+  background: radial-gradient(360px circle at var(--lx, 50%) var(--ly, 50%), rgba(255, 249, 232, 0.95), transparent 70%);
+  opacity: var(--lo, 0);
+  transition: opacity 300ms ease-out;
+}
+.blob {
+  position: absolute;
+  z-index: -2;
+  border-radius: 999px;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+/* Toasts */
+.toast {
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Glass dock for the sliders on phones */
+.dock-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms ease-out;
+}
+.dock-body[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.dock-body > div {
+  overflow: hidden;
+}
+
+/* Button label swap: all labels share one cell so the width never jumps */
+.swap {
+  display: inline-grid;
+}
+.swap > * {
+  grid-area: 1 / 1;
+  transition: transform 200ms ease-out, opacity 200ms ease-out;
+}
+.swap > [data-on="false"] {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+.swap > [data-on="true"] ~ [data-on="false"] {
+  transform: translateY(100%);
+}
+
+/* Clear-with-dissolve ghost text */
+.dissolve {
+  position: absolute;
+  pointer-events: none;
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word-in {
+    animation: word-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .tag-swing {
+    transform-origin: 22px 50%;
+    animation: tag-swing 600ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+  .shine::after {
+    animation: shine 3.6s ease-in-out infinite;
+  }
+  .toast-in {
+    animation: toast-in 420ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  }
+  .toast-out {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  .blob {
+    animation: drift 26s ease-in-out infinite alternate;
+  }
+  .blob.b2 {
+    animation-duration: 34s;
+    animation-direction: alternate-reverse;
+  }
+  .dissolve {
+    animation: dissolve 420ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swap > * {
+    transition: opacity 150ms linear;
+    transform: none !important;
+  }
+  .toast-out {
+    opacity: 0;
+  }
+}
+
+@keyframes word-in {
+  from {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes tag-swing {
+  0% {
+    transform: rotate(-4deg);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes shine {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(60px, 30px) scale(1.12);
+  }
+  66% {
+    transform: translate(-30px, 50px) scale(0.94);
+  }
+  100% {
+    transform: translate(40px, -20px) scale(1.06);
+  }
+}
+@keyframes dissolve {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate(14px, -10px);
+  }
+}
