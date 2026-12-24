@@ -8,7 +8,11 @@
 ![GradBuddy Plan API](https://img.shields.io/badge/loan%20plans-GradBuddy%20Plan%20API-1f6b47)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
-Live: _coming soon_ · Built for [Cosmo Hacks](https://devpost.com) (College+ division)
+**Live: [offerwise-xi.vercel.app](https://offerwise-xi.vercel.app)** · [Open the example](https://offerwise-xi.vercel.app/?example=1) · Built for Cosmo Hacks (College+ division)
+
+| Desktop | Phone |
+|---|---|
+| <img src="docs/desktop.jpg" alt="OfferWise on desktop comparing three schools" width="560"> | <img src="docs/phone.jpg" alt="OfferWise on a phone" width="220"> |
 
 Aid letters are hard to compare. One school lists a $99,000 sticker price and a huge grant, another a lower price and mostly loans, and every letter uses different words. OfferWise turns each offer into the same few numbers, picks the better deal, and asks GradBuddy how to actually pay for it.
 
@@ -20,6 +24,14 @@ Aid letters are hard to compare. One school lists a $99,000 sticker price and a 
 - **Play what-if**: sliders for the interest rate, repayment years, years to graduate and yearly cost increases. Everything updates instantly.
 - **Get a real loan plan**: for each school, OfferWise asks [GradBuddy's Plan API](https://plan.gradbuddy.io/openapi.yaml) for an optimized plan: what to borrow from which loans, the suggested monthly payment as a share of expected pay for your major, and a link that opens the full plan on GradBuddy. If no plan fits, it says so and shows GradBuddy's fixes.
 - Works on phones, remembers your offers in the browser, and has loading and error states for every network call.
+
+## Design
+
+The look comes from a printed aid letter with a paper price tag clipped to it: off-white paper, dark ink, green for the better offer, red for debt, Fraunces for headings and Geist for everything else.
+
+- **The sticker price shatters.** Each offer opens with its sticker price on a paper tag. Once there are two offers to compare, the tag breaks into shards and falls away to show what you really pay. Tap the price to break it again. 28 shards on a laptop, 14 on a phone, a plain fade with reduced motion.
+- **Liquid glass** on the sticky header and, on phones, a glass dock at the bottom that holds the what-if sliders over the results.
+- Small things: cards tilt toward the cursor, numbers count up, the plan button says what it is doing, confetti only when every plan comes back, errors shake and toasts can be swiped away, the school search clears with a dissolve. Cursor effects are off on touch screens, and all motion respects reduced-motion settings.
 
 ## How it works
 
@@ -54,7 +66,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000 and press **Try an example**. No API keys are needed: GradBuddy's Plan API is free and keyless.
+Open http://localhost:3000 and press **Try an example** (or open http://localhost:3000/?example=1). No API keys are needed: GradBuddy's Plan API is free and keyless.
 
 ```bash
 npm run build   # production build
@@ -70,11 +82,12 @@ The example compares three Minnesota schools for a Minnesota student with a $60,
 ```
 src/
   app/
-    page.tsx                 the app
+    page.tsx                 the app (add ?example=1 to open the example)
     api/colleges/route.ts    college search (GradBuddy /v1/colleges, cached)
     api/majors/route.ts      major list (GradBuddy /v1/majors, cached)
     api/plan/route.ts        loan plan for one offer (GradBuddy /v1/plan)
   components/                offer cards, college picker, verdict, comparison, sliders
+    fx/                      price-tag shatter, glass, count-up, tilt, toasts, confetti
   lib/
     finance.ts               net price, debt, payments, verdict
     gradbuddy.ts             server-only GradBuddy client
@@ -87,6 +100,7 @@ OfferWise was built with help from Claude (Anthropic), used through Claude Code 
 
 - **Code:** Claude scaffolded the Next.js app and wrote most of the first version of the code: the comparison math, the API routes, the GradBuddy client and the React components.
 - **API integration:** Claude read GradBuddy's OpenAPI spec and probed the live API to get the real field names, defaults and error shapes before writing the client.
+- **Design:** Claude built the look and effects from my design plan and my own website rules, then checked them with a design-review tool that screenshots the app at desktop, tablet and phone widths and measures it, and fixed what it found.
 - **Testing:** Claude ran the app in a browser, clicked through the example, checked the phone layout and the API error paths, and fixed the bugs it found.
 - **Writing:** Claude drafted this README and the build plan.
 
